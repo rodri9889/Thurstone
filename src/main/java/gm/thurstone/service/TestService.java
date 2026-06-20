@@ -1,10 +1,10 @@
-package gm.thurstone.servicio;
+package gm.thurstone.service;
 
-import gm.thurstone.modelo.AreaInteres;
-import gm.thurstone.modelo.Par;
-import gm.thurstone.modelo.ResultadoArea;
-import gm.thurstone.modelo.Respuesta;
-import gm.thurstone.modelo.Tarea;
+import gm.thurstone.model.AreaInteres;
+import gm.thurstone.model.Par;
+import gm.thurstone.model.ResultadoArea;
+import gm.thurstone.model.Respuesta;
+import gm.thurstone.model.Tarea;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -16,16 +16,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static gm.thurstone.modelo.AreaInteres.A;
-import static gm.thurstone.modelo.AreaInteres.C;
-import static gm.thurstone.modelo.AreaInteres.CB;
-import static gm.thurstone.modelo.AreaInteres.CF;
-import static gm.thurstone.modelo.AreaInteres.Cp;
-import static gm.thurstone.modelo.AreaInteres.E;
-import static gm.thurstone.modelo.AreaInteres.H;
-import static gm.thurstone.modelo.AreaInteres.L;
-import static gm.thurstone.modelo.AreaInteres.M;
-import static gm.thurstone.modelo.AreaInteres.P;
+import static gm.thurstone.model.AreaInteres.A;
+import static gm.thurstone.model.AreaInteres.C;
+import static gm.thurstone.model.AreaInteres.CB;
+import static gm.thurstone.model.AreaInteres.CF;
+import static gm.thurstone.model.AreaInteres.Cp;
+import static gm.thurstone.model.AreaInteres.E;
+import static gm.thurstone.model.AreaInteres.H;
+import static gm.thurstone.model.AreaInteres.L;
+import static gm.thurstone.model.AreaInteres.M;
+import static gm.thurstone.model.AreaInteres.P;
 
 @Service
 public class TestService {

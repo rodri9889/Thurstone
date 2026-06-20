@@ -1,8 +1,9 @@
-package gm.thurstone.controlador;
+package gm.thurstone.controller;
 
-import gm.thurstone.modelo.ResultadoArea;
-import gm.thurstone.modelo.Respuesta;
-import gm.thurstone.servicio.TestService;
+import gm.thurstone.model.ResultadoArea;
+import gm.thurstone.model.Respuesta;
+import gm.thurstone.service.EvaluacionService;
+import gm.thurstone.service.TestService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,9 +22,11 @@ public class EvaluacionController {
     private static final String ATRIBUTO_INICIO = "inicioEvaluacion";
 
     private final TestService testService;
+    private final EvaluacionService evaluacionService;
 
-    public EvaluacionController(TestService testService) {
+    public EvaluacionController(TestService testService, EvaluacionService evaluacionService) {
         this.testService = testService;
+        this.evaluacionService = evaluacionService;
     }
 
     @GetMapping("/")
@@ -63,6 +66,12 @@ public class EvaluacionController {
         }
 
         List<ResultadoArea> resultados = testService.calcularResultados(respuestas);
+
+        // Persiste el test completado (solo las pruebas válidas) en la base de
+        // datos: una fila en "evaluacion_beta" + una por área en
+        // "resultado_evaluacion_beta".
+        evaluacionService.guardar(resultados, duracion);
+
         model.addAttribute("resultados", resultados);
         model.addAttribute("area1", resultados.get(0).area());
         model.addAttribute("area2", resultados.get(1).area());

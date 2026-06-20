@@ -1,4 +1,5 @@
 /* Wizard de la evaluación: muestra un par a la vez, sin retroceso.
+   Una vez marcado un par, su respuesta queda FIJA (1 clic, no se puede cambiar).
    El avance y las respuestas se persisten en sessionStorage para que una
    recarga accidental no pierda 25 minutos de prueba. */
 (function () {
@@ -31,17 +32,13 @@
     );
     mostrar(indiceActual);
 
-    /* Refuerzo visual de selección (respaldo de :has()) + persistencia */
+    /* Al marcar una opción se bloquea el par (1 clic y queda fijo) + persistencia */
     formulario.addEventListener('change', function (evento) {
         var input = evento.target;
         if (input.type !== 'radio' || input.name.indexOf('par_') !== 0) {
             return;
         }
-        var grupo = input.closest('.par');
-        Array.prototype.forEach.call(
-            grupo.querySelectorAll('.opcion'),
-            function (opcion) { opcion.classList.remove('seleccionada'); });
-        input.closest('.opcion').classList.add('seleccionada');
+        bloquearGrupo(input.closest('.par'), input);
         ocultarAviso();
         guardarSelecciones();
     });
@@ -69,6 +66,20 @@
         sessionStorage.setItem(CLAVE_PASO, String(indiceActual));
         mostrar(indiceActual);
     });
+
+    /* Marca la opción elegida y deshabilita las otras tres del par: así la
+       respuesta no se puede cambiar. La elegida queda habilitada para que su
+       valor siga viajando en el POST (los controles deshabilitados no se envían). */
+    function bloquearGrupo(grupo, elegido) {
+        Array.prototype.forEach.call(grupo.querySelectorAll('.opcion'), function (opcion) {
+            var radio = opcion.querySelector('input[type="radio"]');
+            var esElegido = radio === elegido;
+            opcion.classList.toggle('seleccionada', esElegido);
+            if (!esElegido) {
+                radio.disabled = true;
+            }
+        });
+    }
 
     function mostrar(indice) {
         pares.forEach(function (par, i) {
@@ -116,7 +127,7 @@
                 'input[name="' + CSS.escape(nombre) + '"][value="' + CSS.escape(datos[nombre]) + '"]');
             if (radio) {
                 radio.checked = true;
-                radio.closest('.opcion').classList.add('seleccionada');
+                bloquearGrupo(radio.closest('.par'), radio);
             }
         });
     }
